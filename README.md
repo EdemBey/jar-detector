@@ -1,0 +1,38 @@
+# 🫙 jar-detector
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EdemBey/jar-detector/blob/main/jar_detector.ipynb)
+
+Find jars and bottles in photos automatically — **no manual bounding boxes**, not even for training.
+
+1. **Auto-label:** a zero-shot model (YOLO-World) finds jars from a text prompt.
+2. **Train:** a small YOLO11 fine-tunes on those auto-labels for your specific jars.
+3. **Automate:** drop new photos into a Google Drive folder → they get annotated (boxes, YOLO labels, crops, CSV).
+
+## Quick start
+
+1. Click **Open in Colab** above, then **Runtime → Change runtime type → T4 GPU**.
+2. In Google Drive, create `My Drive/jar_detector/` with:
+   - `train/` — photos to train on
+   - `val/` — photos to validate on (optional; 20% of `train` is used if empty)
+   - `inbox/` — drop new photos here for automatic annotation
+3. Run the cells top to bottom. Results land in `My Drive/jar_detector/results/`.
+
+## Output
+
+| Path | Contents |
+|---|---|
+| `results/best.pt` | trained model |
+| `results/annotated/` | photos with boxes drawn |
+| `results/labels/` | YOLO-format `.txt` labels |
+| `results/crops/` | each detected jar cut out |
+| `results/boxes.csv` | all boxes with pixel coordinates and confidence |
+| `results/processed/` | originals moved out of `inbox/` |
+
+## Without Colab
+
+```bash
+pip install ultralytics
+yolo predict model=best.pt source=path/to/photos save_crop=True save_txt=True
+```
+
+Built with [Ultralytics](https://github.com/ultralytics/ultralytics).
