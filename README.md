@@ -10,12 +10,12 @@ Find jars and bottles in photos automatically — **no manual bounding boxes**, 
 
 ## Quick start
 
-1. Click **Open in Colab** above, then **Runtime → Change runtime type → T4 GPU**.
+1. Click **Open in Colab** above, then **Runtime → Change runtime type → T4 GPU** (no GPU available? it runs on CPU in a lighter mode).
 2. In Google Drive, create `My Drive/jar_detector/` with:
    - `train/` — photos to train on
    - `val/` — photos to validate on (optional; 20% of `train` is used if empty)
    - `inbox/` — drop new photos here for automatic annotation
-3. Run the cells top to bottom. Results land in `My Drive/jar_detector/results/`.
+3. **Runtime → Run all**. All knobs (prompts, thresholds, epochs) live in the **Settings** cell. Results land in `My Drive/jar_detector/results/`.
 
 ## Output
 
